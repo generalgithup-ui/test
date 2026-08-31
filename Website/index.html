@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fishing Adventure</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  overflow: hidden;
+  font-family: Arial, sans-serif;
+  background: #87ceeb;
+}
+
+.game {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background: linear-gradient(#73c9ff 0%, #d9f5ff 55%, #6fbd55 55%);
+}
+
+/* Sun */
+.sun {
+  position: absolute;
+  top: 50px;
+  right: 12%;
+  width: 90px;
+  height: 90px;
+  background: #ffd83d;
+  border-radius: 50%;
+  box-shadow: 0 0 45px #ffe66d;
+}
+
+/* Mountains */
+.mountains {
+  position: absolute;
+  bottom: 43%;
+  width: 100%;
+  height: 35%;
+  background:
+    linear-gradient(135deg, transparent 50%, #527d4a 50%) 0 0 / 45% 100%,
+    linear-gradient(225deg, transparent 50%, #426a42 50%) 30% 0 / 55% 100%;
+}
+
+/* Water */
+.water {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: 48%;
+  background:
+    repeating-linear-gradient(
+      0deg,
+      #147ca6 0px,
+      #147ca6 15px,
+      #1992bd 17px,
+      #1992bd 22px
+    );
+}
+
+/* Water shine */
+.water::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      transparent 0 80px,
+      rgba(255,255,255,.12) 80px 130px,
+      transparent 130px 210px
+    );
+}
+
+/* Boat */
+.boat {
+  position: absolute;
+  left: 18%;
+  bottom: 37%;
+  width: 170px;
+  height: 65px;
+  background: #8b4513;
+  border-radius: 0 0 80px 80px;
+  z-index: 5;
+  border-bottom: 12px solid #5b2d0b;
+}
+
+.boat::before {
+  content: "";
+  position: absolute;
+  left: 35px;
+  top: -35px;
+  width: 100px;
+  height: 38px;
+  background: #d8a25e;
+  border-radius: 10px;
+}
+
+/* Fisherman */
+.fisherman {
+  position: absolute;
+  left: 35px;
+  top: -85px;
+  width: 60px;
+  height: 100px;
+}
+
+/* Head */
+.head {
+  position: absolute;
+  left: 17px;
+  top: 0;
+  width: 28px;
+  height: 30px;
+  background: #c98761;
+  border-radius: 50%;
+}
+
+/* Hat */
+.hat {
+  position: absolute;
+  left: 8px;
+  top: -7px;
+  width: 45px;
+  height: 14px;
+  background: #263b23;
+  border-radius: 50%;
+}
+
+.hat::after {
+  content: "";
+  position: absolute;
+  left: 10px;
+  top: -10px;
+  width: 25px;
+  height: 15px;
+  background: #304d2b;
+  border-radius: 50% 50% 0 0;
+}
+
+/* Body */
+.body {
+  position: absolute;
+  top: 28px;
+  left: 10px;
+  width: 45px;
+  height: 55px;
+  background: #d65b36;
+  border-radius: 10px;
+}
+
+/* Fishing rod */
+.rod {
+  position: absolute;
+  width: 150px;
+  height: 5px;
+  background: #3b2615;
+  transform: rotate(25deg);
+  transform-origin: left center;
+  left: 45px;
+  top: 20px;
+}
+
+.line {
+  position: absolute;
+  left: 166px;
+  top: 82px;
+  width: 2px;
+  height: 190px;
+  background: white;
+  z-index: 4;
+}
+
+.bobber {
+  position: absolute;
+  left: 158px;
+  top: 260px;
+  width: 18px;
+  height: 18px;
+  background: #ff3131;
+  border-radius: 50%;
+  border: 3px solid white;
+  z-index: 6;
+  animation: bob 1s infinite ease-in-out;
+}
+
+@keyframes bob {
+  50% {
+    transform: translateY(8px);
+  }
+}
+
+/* Fish */
+.fish {
+  position: absolute;
+  width: 70px;
+  height: 35px;
+  background: #ff9f1c;
+  border-radius: 50%;
+  z-index: 3;
+}
+
+.fish::before {
+  content: "";
+  position: absolute;
+  right: -20px;
+  top: 3px;
+  border-top: 15px solid transparent;
+  border-bottom: 15px solid transparent;
+  border-right: 25px solid #ff9f1c;
+}
+
+.fish::after {
+  content: "•";
+  position: absolute;
+  left: 12px;
+  top: 1px;
+  font-size: 25px;
+  color: black;
+}
+
+.fish1 {
+  left: 60%;
+  bottom: 25%;
+  animation: swim1 5s infinite linear;
+}
+
+.fish2 {
+  left: 30%;
+  bottom: 15%;
+  background: #e84a5f;
+  animation: swim2 7s infinite linear;
+}
+
+.fish3 {
+  left: 80%;
+  bottom: 32%;
+  background: #9b59b6;
+  animation: swim3 6s infinite linear;
+}
+
+.fish2::before {
+  border-right-color: #e84a5f;
+}
+
+.fish3::before {
+  border-right-color: #9b59b6;
+}
+
+@keyframes swim1 {
+  0% { transform: translateX(0); }
+  50% { transform: translateX(-180px); }
+  100% { transform: translateX(0); }
+}
+
+@keyframes swim2 {
+  0% { transform: translateX(0); }
+  50% { transform: translateX(250px); }
+  100% { transform: translateX(0); }
+}
+
+@keyframes swim3 {
+  0% { transform: translateX(0); }
+  50% { transform: translateX(-250px); }
+  100% { transform: translateX(0); }
+}
+
+/* UI */
+.score {
+  position: absolute;
+  top: 25px;
+  left: 25px;
+  padding: 12px 20px;
+  background: rgba(0,0,0,.5);
+  color: white;
+  border-radius: 10px;
+  font-size: 22px;
+  z-index: 20;
+}
+
+.instructions {
+  position: absolute;
+  top: 25px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 12px 20px;
+  background: rgba(0,0,0,.5);
+  border-radius: 10px;
+  color: white;
+  z-index: 20;
+}
+
+/* Catch button */
+.catch-button {
+  position: absolute;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 16px 35px;
+  border: none;
+  border-radius: 30px;
+  background: #ffb703;
+  color: #382400;
+  font-size: 20px;
+  font-weight: bold;
+  cursor: pointer;
+  z-index: 30;
+  box-shadow: 0 5px 15px rgba(0,0,0,.3);
+}
+
+.catch-button:hover {
+  background: #ffd166;
+  transform: translateX(-50%) scale(1.05);
+}
+
+/* Message */
+.message {
+  position: absolute;
+  top: 75%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  padding: 18px 30px;
+  background: rgba(0,0,0,.75);
+  color: white;
+  border-radius: 15px;
+  font-size: 25px;
+  display: none;
+  z-index: 40;
+}
+</style>
+</head>
+
+<body>
+
+<div class="game">
+
+  <div class="sun"></div>
+  <div class="mountains"></div>
+  <div class="water"></div>
+
+  <div class="score">
+    🐟 Fish: <span id="score">0</span>
+  </div>
+
+  <div class="instructions">
+    🎣 Press <b>SPACE</b> or click CATCH!
+  </div>
+
+  <!-- Boat -->
+  <div class="boat">
+
+    <div class="fisherman">
+      <div class="head"></div>
+      <div class="hat"></div>
+      <div class="body"></div>
+
+      <div class="rod"></div>
+      <div class="line"></div>
+      <div class="bobber"></div>
+    </div>
+
+  </div>
+
+  <!-- Fish -->
+  <div class="fish fish1"></div>
+  <div class="fish fish2"></div>
+  <div class="fish fish3"></div>
+
+  <button class="catch-button" onclick="catchFish()">
+    🎣 CATCH FISH
+  </button>
+
+  <div class="message" id="message"></div>
+
+</div>
+
+<script>
+let score = 0;
+let canCatch = true;
+
+const scoreText = document.getElementById("score");
+const message = document.getElementById("message");
+
+function catchFish() {
+
+  if (!canCatch) return;
+
+  canCatch = false;
+
+  // Random chance of catching a fish
+  const success = Math.random() > 0.35;
+
+  if (success) {
+
+    score++;
+    score
